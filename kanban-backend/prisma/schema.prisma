@@ -38,7 +38,7 @@ model Task {
   id          Int      @id @default(autoincrement())
   title       String
   description String?
-  priority    String   @default("orta")
+  priority    String   @default("low")
   position    Int      @default(0)
   columnId    Int
   column      Column   @relation(fields: [columnId], references: [id], onDelete: Cascade)

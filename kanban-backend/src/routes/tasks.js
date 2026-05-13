@@ -17,7 +17,7 @@ router.get("/", authMiddleware, async (req, res) => {
   }
 });
 
-router.post("/", async (req, res) => {
+router.post("/", authMiddleware, async (req, res) => {
   try {
     const { title, description, priority, columnId } = req.body;
     const task = await prisma.task.create({
@@ -30,7 +30,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-router.patch("/:id", async (req, res) => {
+router.patch("/:id", authMiddleware, async (req, res) => {
   try {
     const { title, description, priority } = req.body;
     const task = await prisma.task.update({
@@ -43,7 +43,7 @@ router.patch("/:id", async (req, res) => {
   }
 });
 
-router.patch("/:id/move", async (req, res) => {
+router.patch("/:id/move", authMiddleware, async (req, res) => {
   try {
     const { columnId } = req.body;
     const task = await prisma.task.update({
@@ -56,12 +56,12 @@ router.patch("/:id/move", async (req, res) => {
   }
 });
 
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", authMiddleware, async (req, res) => {
   try {
     await prisma.task.delete({
       where: { id: parseInt(req.params.id) },
     });
-    res.status(204).send();
+    res.json({ success: true });
   } catch (error) {
     res.status(500).json({ hata: "Silerken hata oluştu" });
   }

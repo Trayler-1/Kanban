@@ -1,16 +1,21 @@
-export type Oncelik = "dusuk" | "orta" | "yuksek";
+export type Priority = "low" | "medium" | "high";
 
-export interface Gorev {
+export interface Task {
   id: number;
-  baslik: string;
-  aciklama?: string;
-  oncelik: Oncelik;
-  sutunId: number;
+  title: string;
+  description?: string;
+  priority: Priority;
+  columnId: number;
   createdAt?: string;
 }
 
-export interface Sutun {
+export interface Column {
   id: number;
-  baslik: string;
-  gorevler: Gorev[];
+  title: string;
+  tasks: Task[];
+}
+export interface Board {
+  id: number;
+  title: string;
+  createdAt: string;
 }

@@ -6,16 +6,21 @@ const authMiddleware = require("../middleware/auth");
 router.get("/", authMiddleware, async (req, res) => {
   try {
     const { boardId } = req.query;
+    if (!boardId) {
+      return res.status(400).json({ hata: "boardId gerekli!" });
+    }
     const columns = await prisma.column.findMany({
-      where: boardId ? { boardId: parseInt(boardId) } : {},
+      where: { boardId: parseInt(boardId) },
       orderBy: { position: "asc" },
+      include: { tasks: true },
     });
     res.json(columns);
   } catch (error) {
+    console.error(error);
     res.status(500).json({ hata: "Sütunlar getirilemedi" });
   }
 });
-router.post("/", async (req, res) => {
+router.post("/", authMiddleware, async (req, res) => {
   try {
     const { boardId, title } = req.body;
     const column = await prisma.column.create({
@@ -26,7 +31,7 @@ router.post("/", async (req, res) => {
     res.status(500).json({ hata: "Sütun oluşturulamadı" });
   }
 });
-router.patch("/:id", async (req, res) => {
+router.patch("/:id", authMiddleware, async (req, res) => {
   try {
     const { title, position } = req.body;
     const column = await prisma.column.update({
@@ -38,7 +43,7 @@ router.patch("/:id", async (req, res) => {
     res.status(500).json({ hata: "Sütun Güncellenemedi" });
   }
 });
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", authMiddleware, async (req, res) => {
   try {
     await prisma.column.delete({
       where: { id: parseInt(req.params.id) },
