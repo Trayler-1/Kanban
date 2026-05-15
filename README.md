@@ -1,3 +1,115 @@
+📋 Proje Hakkında
+Kanban Görev Takip Sistemi; yazılım ekiplerinin iş akışını görsel olarak yönetmelerine olanak sağlayan modern bir full-stack web uygulamasıdır. Toyota'nın üretim süreçlerinden doğan Kanban metodolojisine dayanan bu proje, yazılım geliştirme dünyasına uyarlanmış görsel bir görev yönetimi deneyimi sunar.
+Uygulama; görev oluşturma, sürükle-bırak ile kolon geçişleri, çoklu pano yönetimi ve kullanıcı kimlik doğrulama gibi temel özellikleri içermektedir.
+
+✨ Özellikler
+🗃️ Çoklu Pano Yönetimi: Birden fazla Kanban panosu oluşturun ve yönetin
+🔄 Sürükle-Bırak: Görevleri kolonlar arasında kolayca taşıyın
+🔐 Güvenli Kimlik Doğrulama: NextAuth.js + JWT ile güvenli oturum yönetimi
+📱 Responsive Tasarım: Mobil ve masaüstü uyumlu modern arayüz
+⚡ Anlık Güncelleme: Optimistic update yaklaşımı ile akıcı deneyim
+🔒 Güvenlik Katmanı: Helmet.js ve rate limiting ile koruma
+
+🛠️ Teknoloji Yığını
+Frontend
+
+Next.js 15 — React framework, SSR ve dosya tabanlı yönlendirme
+React 18 — Kullanıcı arayüzü kütüphanesi
+TypeScript — Tip güvenli JavaScript
+TailwindCSS — Utility-first CSS framework
+@dnd-kit/core — Sürükle-bırak işlevselliği
+Zod — Şema doğrulama
+
+Backend
+
+Node.js + Express — Sunucu tarafı çalışma ortamı ve API
+PostgreSQL — İlişkisel veritabanı
+Prisma ORM — Veritabanı erişim katmanı
+NextAuth.js — Kimlik doğrulama
+JWT — Güvenli token yönetimi
+
+Güvenlik & Araçlar
+
+Helmet.js — HTTP güvenlik başlıkları
+Rate Limiting — İstek sınırlama middleware
+GitHub — Versiyon kontrolü
+
+
+-----------------------------------------------------------------------
+
+📁 Proje Yapısı
+Kanban/
+├── kanban-gorev-takip/     # Frontend (Next.js)
+│   ├── app/                # Next.js App Router sayfaları
+│   ├── components/         # Yeniden kullanılabilir bileşenler
+│   │   ├── Board/          # Kanban pano bileşenleri
+│   │   ├── Column/         # Kolon bileşenleri
+│   │   ├── Task/           # Görev kartı bileşenleri
+│   │   └── Auth/           # Kimlik doğrulama bileşenleri
+│   ├── lib/                # Yardımcı fonksiyonlar ve API client
+│   ├── types/              # TypeScript tip tanımları
+│   └── public/             # Statik dosyalar
+│
+├── kanban-backend/         # Backend (Node.js + Express)
+│   ├── prisma/
+│   │   └── schema.prisma   # Veritabanı şeması
+│   ├── routes/             # API route tanımları
+│   ├── controllers/        # İş mantığı kontrolörleri
+│   ├── middleware/         # Auth ve güvenlik middleware
+│   └── server.js           # Uygulama giriş noktası
+│
+├── .gitignore
+└── README.md
+
+-----------------------------------------------------------------------
+
+🗄️ Veritabanı Modeli
+prismamodel User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  boards    Board[]
+  createdAt DateTime @default(now())
+}
+
+model Board {
+  id        String   @id @default(cuid())
+  title     String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  columns   Column[]
+  createdAt DateTime @default(now())
+}
+
+model Column {
+  id      String @id @default(cuid())
+  title   String
+  order   Int
+  boardId String
+  board   Board  @relation(fields: [boardId], references: [id])
+  tasks   Task[]
+}
+
+model Task {
+  id          String  @id @default(cuid())
+  title       String
+  description String?
+  order       Int
+  columnId    String
+  column      Column  @relation(fields: [columnId], references: [id])
+}
+
+-----------------------------------------------------------------------
+
+🚀 Kurulum
+Gereksinimler
+
+Node.js 18+
+PostgreSQL 14+
+npm veya yarn
+
+
 1 Repoyu klonla
 Projeyi GitHub'dan bilgisayarına indirir. Terminal açıp aşağıdaki komutu çalıştır; Kanban adında bir klasör oluşacak.
 
